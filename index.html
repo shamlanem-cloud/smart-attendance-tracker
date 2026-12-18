@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:8000/index.html -->
+<html lang="en" data-bs-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smart Attendance Tracker — a clean interface for admin, faculty, and student attendance workspaces.">
+  <title>Smart Attendance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./index_files/bootstrap.min.css">
+  <link rel="stylesheet" href="./index_files/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./index_files/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="http://127.0.0.1:8000/index.html#main">Skip to content</a>
+
+  <!-- Top navigation -->
+  <nav class="navbar navbar-expand-xl app-navbar sticky-top" aria-label="Primary navigation">
+    <div class="container-xxl">
+      <a class="navbar-brand" href="http://127.0.0.1:8000/index.html#admin" data-view="admin" aria-label="Smart Attendance Tracker — open Admin workspace">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <defs>
+              <lineargradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5b5bf0"></stop>
+                <stop offset="1" stop-color="#0f9b8b"></stop>
+              </lineargradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#brandGrad)"></rect>
+            <path d="M11.5 20.6l5.1 5.1L28.2 14.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="30" cy="10" r="2.4" fill="#FDE68A"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">Smart Attendance<span class="brand-tail">Tracker</span></span>
+      </a>
+
+      <button class="navbar-toggler app-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="primaryNav">
+        <div class="nav-center mx-xl-auto">
+          <div class="role-switcher" role="tablist" aria-label="Choose a workspace">
+            <button type="button" class="role-tab active" id="tab-admin" role="tab" data-view="admin" aria-controls="view-admin" aria-selected="true" tabindex="0">
+              <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Admin</span>
+            </button>
+            <button type="button" class="role-tab" id="tab-faculty" role="tab" data-view="faculty" aria-controls="view-faculty" aria-selected="false" tabindex="-1">
+              <i class="bi bi-easel2-fill" aria-hidden="true"></i><span>Faculty</span>
+            </button>
+            <button type="button" class="role-tab" id="tab-student" role="tab" data-view="student" aria-controls="view-student" aria-selected="false" tabindex="-1">
+              <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Student</span>
+            </button>
+          </div>
+          <button type="button" class="report-shortcut" id="reportShortcut" data-view="report" aria-controls="view-report">
+            <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><span>Shortage report</span>
+          </button>
+        </div>
+
+        <div class="nav-tools">
+          <div class="term-filter">
+            <i class="bi bi-calendar3 term-icon" aria-hidden="true"></i>
+            <label class="visually-hidden" for="termSelect">Academic term filter</label>
+            <select id="termSelect" class="term-select">
+              <option value="Fall 2026" selected="">Fall 2026</option>
+              <option value="Spring 2026">Spring 2026</option>
+              <option value="Fall 2025">Fall 2025</option>
+            </select>
+            <i class="bi bi-chevron-down term-caret" aria-hidden="true"></i>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <i class="bi bi-moon-stars" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="app-main">
+    <div class="container-xxl">
+
+      <!-- ============================= ADMIN VIEW ============================= -->
+      <section class="view-panel is-entering" id="view-admin" data-view-panel="admin" role="tabpanel" aria-labelledby="tab-admin">
+        <header class="page-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Admin workspace</span>
+            <h1>Attendance overview</h1>
+            <p class="page-sub">Manage users and subjects, and spot attendance shortages early for <span data-term-label="">Fall 2026</span>.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-soft" data-demo-action="subject"><i class="bi bi-journal-plus" aria-hidden="true"></i>Add subject</button>
+            <button type="button" class="btn btn-brand" data-demo-action="user"><i class="bi bi-person-plus" aria-hidden="true"></i>Add user</button>
+          </div>
+        </header>
+
+        <!-- Shortage summary statistics -->
+        <div class="row g-3 g-xl-4" aria-label="Shortage summary statistics">
+          <div class="col-6 col-xl-3">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon tone-teal"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+                <span class="trend trend-up"><i class="bi bi-arrow-up-right" aria-hidden="true"></i>2.1 pts</span>
+              </div>
+              <p class="stat-label">Overall attendance</p>
+              <p class="stat-value">81.4<span>%</span></p>
+              <p class="stat-help">Compared with last term</p>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon tone-red"><i class="bi bi-people" aria-hidden="true"></i></span>
+                <span class="trend trend-warn">10.0%</span>
+              </div>
+              <p class="stat-label">Students below 75%</p>
+              <p class="stat-value">12</p>
+              <p class="stat-help">Out of 120 enrolled students</p>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon tone-amber"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="trend trend-danger">Urgent</span>
+              </div>
+              <p class="stat-label">Critical shortages</p>
+              <p class="stat-value">04</p>
+              <p class="stat-help">Students below 60% attendance</p>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon tone-indigo"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
+                <span class="trend trend-neutral">+1 this term</span>
+              </div>
+              <p class="stat-label">Active subjects</p>
+              <p class="stat-value">06</p>
+              <p class="stat-help">Across 4 departments</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="row g-3 g-xl-4 mt-0">
+          <!-- Users panel -->
+          <div class="col-xl-7">
+            <section class="surface-card panel h-100" aria-labelledby="usersTitle">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">Management</span>
+                  <h2 id="usersTitle">Users</h2>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" data-demo-action="user"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add user</button>
+              </div>
+
+              <div class="role-grid">
+                <div class="role-tile">
+                  <div class="role-tile-top">
+                    <span class="role-tile-icon tone-indigo"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                    <strong class="role-tile-count">120</strong>
+                  </div>
+                  <div>
+                    <div class="role-tile-label">Students</div>
+                    <div class="role-tile-sub">Across 4 sections</div>
+                  </div>
+                </div>
+                <div class="role-tile">
+                  <div class="role-tile-top">
+                    <span class="role-tile-icon tone-teal"><i class="bi bi-person-video3" aria-hidden="true"></i></span>
+                    <strong class="role-tile-count">14</strong>
+                  </div>
+                  <div>
+                    <div class="role-tile-label">Faculty</div>
+                    <div class="role-tile-sub">Across 6 subjects</div>
+                  </div>
+                </div>
+                <div class="role-tile">
+                  <div class="role-tile-top">
+                    <span class="role-tile-icon tone-amber"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                    <strong class="role-tile-count">03</strong>
+                  </div>
+                  <div>
+                    <div class="role-tile-label">Admins</div>
+                    <div class="role-tile-sub">Full access</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-subhead">
+                <span>Students by section</span>
+                <span class="muted">120 total</span>
+              </div>
+              <ul class="section-list">
+                <li>
+                  <div class="section-row"><span class="section-name"><span class="section-tag">A</span>Section A</span><span class="section-count">32 students</span></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-indigo" style="width:100%"></div></div>
+                </li>
+                <li>
+                  <div class="section-row"><span class="section-name"><span class="section-tag">B</span>Section B</span><span class="section-count">30 students</span></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-indigo" style="width:93.75%"></div></div>
+                </li>
+                <li>
+                  <div class="section-row"><span class="section-name"><span class="section-tag">C</span>Section C</span><span class="section-count">31 students</span></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-indigo" style="width:96.875%"></div></div>
+                </li>
+                <li>
+                  <div class="section-row"><span class="section-name"><span class="section-tag">D</span>Section D</span><span class="section-count">27 students</span></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-indigo" style="width:84.375%"></div></div>
+                </li>
+              </ul>
+
+              <div class="panel-foot">
+                <span class="foot-note"><i class="bi bi-shield-check" aria-hidden="true"></i>120 active student accounts</span>
+                <button type="button" class="link-btn" data-demo-action="user">Manage users <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Shortage summary panel -->
+          <div class="col-xl-5">
+            <section class="surface-card panel h-100" aria-labelledby="shortageTitle">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">Live snapshot</span>
+                  <h2 id="shortageTitle">Shortage summary</h2>
+                </div>
+                <button type="button" class="link-btn" data-view="report">Full report <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              </div>
+
+              <div class="shortage-overview">
+                <div class="donut-wrap">
+                  <div class="donut" role="img" aria-label="Attendance distribution: 108 students on track, 8 in shortage, 4 in critical shortage.">
+                    <div class="donut-hole"><strong>90%</strong><span>on track</span></div>
+                  </div>
+                </div>
+                <ul class="donut-legend">
+                  <li>
+                    <span class="legend-dot dot-green" aria-hidden="true"></span>
+                    <div><span class="legend-label">On track</span><small>75% and above</small></div>
+                    <strong>108</strong>
+                  </li>
+                  <li>
+                    <span class="legend-dot dot-amber" aria-hidden="true"></span>
+                    <div><span class="legend-label">Shortage</span><small>60% to 74.9%</small></div>
+                    <strong>8</strong>
+                  </li>
+                  <li>
+                    <span class="legend-dot dot-red" aria-hidden="true"></span>
+                    <div><span class="legend-label">Critical</span><small>Below 60%</small></div>
+                    <strong>4</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="panel-subhead">
+                <span>Subjects with shortages</span>
+                <span class="muted">Students below 75%</span>
+              </div>
+              <ul class="subject-shortage-list">
+                <li>
+                  <div class="shortage-row">
+                    <div><strong>Discrete Mathematics</strong><span class="sub">MA201 · 4 of 24 students</span></div>
+                    <span class="shortage-pct">16.7%</span>
+                  </div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-red" style="width:16.7%"></div></div>
+                </li>
+                <li>
+                  <div class="shortage-row">
+                    <div><strong>Database Management</strong><span class="sub">CS303 · 3 of 26 students</span></div>
+                    <span class="shortage-pct">11.5%</span>
+                  </div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-orange" style="width:11.5%"></div></div>
+                </li>
+                <li>
+                  <div class="shortage-row">
+                    <div><strong>Operating Systems</strong><span class="sub">CS302 · 3 of 28 students</span></div>
+                    <span class="shortage-pct">10.7%</span>
+                  </div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-orange" style="width:10.7%"></div></div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="row g-3 g-xl-4 mt-0">
+          <!-- Subjects panel -->
+          <div class="col-xl-7">
+            <section class="surface-card panel h-100" aria-labelledby="subjectsTitle">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">Management</span>
+                  <h2 id="subjectsTitle">Subjects</h2>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" data-demo-action="subject"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add subject</button>
+              </div>
+
+              <div class="subject-manage-grid">
+                <article class="subject-manage-card">
+                  <div class="subject-manage-top"><span class="subject-code">CS301</span><span class="dept-badge">CSE</span></div>
+                  <h3>Data Structures</h3>
+                  <p class="subject-meta">3 sections · 30 students</p>
+                  <div class="metric-line"><span>Avg. attendance</span><strong>84%</strong></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-teal" style="width:84%"></div></div>
+                </article>
+                <article class="subject-manage-card">
+                  <div class="subject-manage-top"><span class="subject-code">CS302</span><span class="dept-badge">CSE</span></div>
+                  <h3>Operating Systems</h3>
+                  <p class="subject-meta">2 sections · 28 students</p>
+                  <div class="metric-line"><span>Avg. attendance</span><strong>81%</strong></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-teal" style="width:81%"></div></div>
+                </article>
+                <article class="subject-manage-card">
+                  <div class="subject-manage-top"><span class="subject-code">CS303</span><span class="dept-badge">CSE</span></div>
+                  <h3>Database Management</h3>
+                  <p class="subject-meta">2 sections · 26 students</p>
+                  <div class="metric-line"><span>Avg. attendance</span><strong>79%</strong></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-teal" style="width:79%"></div></div>
+                </article>
+                <article class="subject-manage-card">
+                  <div class="subject-manage-top"><span class="subject-code">MA201</span><span class="dept-badge">Mathematics</span></div>
+                  <h3>Discrete Mathematics</h3>
+                  <p class="subject-meta">2 sections · 24 students</p>
+                  <div class="metric-line"><span>Avg. attendance</span><strong class="text-risk">72%</strong></div>
+                  <div class="progress slim" aria-hidden="true"><div class="progress-bar bar-red" style="width:72%"></div></div>
+                </article>
+              </div>
+
+              <div class="panel-foot">
+                <span class="foot-note">Showing 4 of 6 subjects</span>
+                <button type="button" class="link-btn" data-demo-action="subject">View all subjects <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Zero-session placeholder -->
+          <div class="col-xl-5">
+            <section class="surface-card panel h-100" aria-labelledby="sessionsTitle">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">Today</span>
+                  <h2 id="sessionsTitle">Today's sessions</h2>
+                </div>
+                <span class="date-chip"><i class="bi bi-calendar-event" aria-hidden="true"></i><span data-today-label="">18 Dec 2026</span></span>
+              </div>
+              <div class="empty-state">
+                <div class="empty-art" aria-hidden="true">
+                  <i class="bi bi-calendar2-week"></i>
+                  <span class="spark spark-one"></span>
+                  <span class="spark spark-two"></span>
+                </div>
+                <h3>No classes recorded yet</h3>
+                <p>Submitted attendance sessions for today will appear here as soon as faculty mark them.</p>
+                <button type="button" class="btn btn-soft btn-sm" data-view="faculty"><i class="bi bi-pencil-square" aria-hidden="true"></i>Open Faculty workspace</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= FACULTY VIEW ============================= -->
+      <section class="view-panel" id="view-faculty" data-view-panel="faculty" role="tabpanel" aria-labelledby="tab-faculty" hidden="">
+        <header class="page-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Faculty workspace</span>
+            <h1>Mark attendance</h1>
+            <p class="page-sub">Choose a subject and date, then mark each student present or absent before you submit.</p>
+          </div>
+          <div class="page-actions">
+            <span class="soft-chip"><i class="bi bi-shield-check" aria-hidden="true"></i>Anonymous roster · no personal details</span>
+          </div>
+        </header>
+
+        <!-- Subject and date selector bar -->
+        <div class="surface-card session-bar">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-6">
+              <label for="facultySubject" class="form-label">Subject</label>
+              <select id="facultySubject" class="form-select app-select">
+                <option value="CS301" data-section="Section A" selected="">CS301 · Data Structures — Section A</option>
+                <option value="CS302" data-section="Section A">CS302 · Operating Systems — Section A</option>
+                <option value="CS303" data-section="Section A">CS303 · Database Management — Section A</option>
+                <option value="MA201" data-section="Section B">MA201 · Discrete Mathematics — Section B</option>
+                <option value="CS304" data-section="Section A">CS304 · Software Engineering — Section A</option>
+              </select>
+            </div>
+            <div class="col-6 col-lg-3">
+              <label for="facultyDate" class="form-label">Date</label>
+              <input type="date" id="facultyDate" class="form-control app-input" value="2026-12-18">
+            </div>
+            <div class="col-6 col-lg-3">
+              <label for="facultySlot" class="form-label">Time slot</label>
+              <select id="facultySlot" class="form-select app-select">
+                <option value="09:00 – 09:50" selected="">09:00 – 09:50</option>
+                <option value="10:00 – 10:50">10:00 – 10:50</option>
+                <option value="11:00 – 11:50">11:00 – 11:50</option>
+                <option value="14:00 – 14:50">14:00 – 14:50</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance roster -->
+        <div class="surface-card roster-card">
+          <div class="roster-head">
+            <div class="roster-title">
+              <span class="roster-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+              <div>
+                <h2>Class roster</h2>
+                <p id="sessionSummary">CS301 · Data Structures · Section A · 18 Dec 2026 · 09:00 – 09:50</p>
+              </div>
+            </div>
+            <div class="roster-counts" aria-live="polite" aria-label="Attendance counts">
+              <span class="count-chip"><span class="legend-dot dot-green" aria-hidden="true"></span>Present <strong id="countPresent">6</strong></span>
+              <span class="count-chip"><span class="legend-dot dot-red" aria-hidden="true"></span>Absent <strong id="countAbsent">1</strong></span>
+              <span class="count-chip"><span class="legend-dot dot-muted" aria-hidden="true"></span>Unmarked <strong id="countUnmarked">1</strong></span>
+            </div>
+          </div>
+
+          <!-- Quick mark-all controls -->
+          <div class="quick-bar">
+            <span class="quick-label"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>Quick mark</span>
+            <div class="quick-actions" role="group" aria-label="Quick mark all students">
+              <button type="button" class="btn btn-quick quick-present" id="markAllPresent"><i class="bi bi-check2-all" aria-hidden="true"></i>All present</button>
+              <button type="button" class="btn btn-quick quick-absent" id="markAllAbsent"><i class="bi bi-x-circle" aria-hidden="true"></i>All absent</button>
+              <button type="button" class="btn btn-quick quick-clear" id="clearMarks"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>Clear</button>
+            </div>
+          </div>
+
+          <div class="submit-banner" id="submitBanner" role="status" hidden=""></div>
+
+          <div class="table-responsive roster-table-wrap">
+            <table class="table roster-table align-middle mb-0">
+              <caption class="visually-hidden">Attendance roster with anonymous roll numbers and present or absent toggles.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col" class="d-none d-md-table-cell">Status</th>
+                  <th scope="col" class="text-end">Attendance</th>
+                </tr>
+              </thead>
+              <tbody id="rosterBody">
+          <tr data-index="0">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">01</span>
+                <div>
+                  <strong>Roll no. 01</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 01">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="1">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">02</span>
+                <div>
+                  <strong>Roll no. 02</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 02">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="2">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">03</span>
+                <div>
+                  <strong>Roll no. 03</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 03">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="3">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">04</span>
+                <div>
+                  <strong>Roll no. 04</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-absent" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Absent</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 04">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="false">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="true">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="4">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">05</span>
+                <div>
+                  <strong>Roll no. 05</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 05">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="5">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">06</span>
+                <div>
+                  <strong>Roll no. 06</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 06">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="6">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">07</span>
+                <div>
+                  <strong>Roll no. 07</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-present" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Present</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 07">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="true">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr data-index="7">
+            <td>
+              <div class="student-cell">
+                <span class="roll-avatar" aria-hidden="true">08</span>
+                <div>
+                  <strong>Roll no. 08</strong>
+                  <span class="sub" data-section-label="">Section A</span>
+                </div>
+              </div>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <span class="status-badge status-unmarked" data-status-badge="">
+                <span class="status-dot" aria-hidden="true"></span><span data-status-text="">Unmarked</span>
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="mark-toggle" role="group" aria-label="Attendance for Roll no. 08">
+                <button type="button" class="mark-btn mark-present" data-mark="present" aria-pressed="false">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>Present
+                </button>
+                <button type="button" class="mark-btn mark-absent" data-mark="absent" aria-pressed="false">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>Absent
+                </button>
+              </div>
+            </td>
+          </tr></tbody>
+            </table>
+          </div>
+
+          <div class="roster-foot">
+            <p class="roster-hint" id="rosterHint"><i class="bi bi-info-circle" aria-hidden="true"></i><span>1 student is not marked yet. Mark every student to submit.</span></p>
+            <button type="button" class="btn btn-brand btn-submit" id="submitAttendance" disabled="">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i><span id="submitLabel">Submit attendance</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= STUDENT VIEW ============================= -->
+      <section class="view-panel" id="view-student" data-view-panel="student" role="tabpanel" aria-labelledby="tab-student" hidden="">
+        <header class="page-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Student workspace</span>
+            <h1>My attendance</h1>
+            <p class="page-sub">Subject-wise progress for <span data-term-label="">Fall 2026</span>, with a clear view of what it takes to stay above 75%.</p>
+          </div>
+          <div class="page-actions">
+            <span class="soft-chip"><i class="bi bi-person-badge" aria-hidden="true"></i>Anonymous student profile</span>
+          </div>
+        </header>
+
+        <!-- Overall summary -->
+        <section class="overall-card" id="overallCard" data-state="safe" aria-labelledby="overallTitle">
+          <div class="overall-copy">
+            <span class="overall-kicker"><i class="bi bi-activity" aria-hidden="true"></i>Overall attendance</span>
+            <h2 id="overallTitle">You are above the 75% line.</h2>
+            <p id="overallText">One subject is below 75%. Follow its recovery plan to get back on track.</p>
+            <dl class="overall-facts">
+              <div><dt>Classes held</dt><dd id="overallHeld">56</dd></div>
+              <div><dt>Attended</dt><dd id="overallAttended">45</dd></div>
+              <div><dt>Missed</dt><dd id="overallMissed">11</dd></div>
+              <div><dt>Can still miss</dt><dd id="overallCanMiss">4</dd></div>
+            </dl>
+          </div>
+          <div class="overall-ring" id="overallRingWrap" role="img" aria-label="Overall attendance: 80.4%">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="ring-track" cx="60" cy="60" r="50" pathLength="100"></circle>
+              <circle class="ring-value" id="overallRing" cx="60" cy="60" r="50" pathLength="100" style="stroke-dasharray: 80.3571, 100;"></circle>
+            </svg>
+            <div class="ring-label"><span>Overall</span><strong id="overallPercent">80.4%</strong><small>min. 75%</small></div>
+          </div>
+        </section>
+
+        <div class="legend-row" aria-label="Attendance colour key">
+          <span><span class="legend-dot dot-green" aria-hidden="true"></span>Above 75%</span>
+          <span><span class="legend-dot dot-red" aria-hidden="true"></span>Below 75%</span>
+          <span><span class="legend-dot dot-muted" aria-hidden="true"></span>No classes yet</span>
+          <span class="legend-note"><i class="bi bi-info-circle" aria-hidden="true"></i>Bars show the 75% minimum marker</span>
+        </div>
+
+        <!-- Subject-wise attendance cards -->
+        <div class="row g-3 g-xl-4" id="subjectCards">
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-safe" style="--i:0">
+          <div class="subject-head">
+            <span class="subject-code">CS301</span>
+            <span class="status-badge status-safe"><span class="status-dot" aria-hidden="true"></span>On track</span>
+          </div>
+          <h3>Data Structures</h3>
+          <div class="subject-score">
+            <span class="score-value">84.6%</span>
+            <span class="score-caption">attendance</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" role="progressbar" aria-label="Attendance in Data Structures" aria-valuenow="84.6" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bar-green" style="width:84.61538461538461%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>13</strong></div>
+            <div><span>Attended</span><strong>11</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-safe">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <div><strong>1 class</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-safe">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <div><strong>0 classes</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-safe" style="--i:1">
+          <div class="subject-head">
+            <span class="subject-code">CS302</span>
+            <span class="status-badge status-safe"><span class="status-dot" aria-hidden="true"></span>On track</span>
+          </div>
+          <h3>Operating Systems</h3>
+          <div class="subject-score">
+            <span class="score-value">81.8%</span>
+            <span class="score-caption">attendance</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" role="progressbar" aria-label="Attendance in Operating Systems" aria-valuenow="81.8" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bar-green" style="width:81.81818181818183%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>11</strong></div>
+            <div><span>Attended</span><strong>9</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-safe">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <div><strong>1 class</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-safe">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <div><strong>0 classes</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-safe" style="--i:2">
+          <div class="subject-head">
+            <span class="subject-code">CS303</span>
+            <span class="status-badge status-safe"><span class="status-dot" aria-hidden="true"></span>On track</span>
+          </div>
+          <h3>Database Management</h3>
+          <div class="subject-score">
+            <span class="score-value">90.0%</span>
+            <span class="score-caption">attendance</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" role="progressbar" aria-label="Attendance in Database Management" aria-valuenow="90.0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bar-green" style="width:90%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>10</strong></div>
+            <div><span>Attended</span><strong>9</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-safe">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <div><strong>2 classes</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-safe">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <div><strong>0 classes</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-safe" style="--i:3">
+          <div class="subject-head">
+            <span class="subject-code">CS304</span>
+            <span class="status-badge status-safe"><span class="status-dot" aria-hidden="true"></span>On track</span>
+          </div>
+          <h3>Software Engineering</h3>
+          <div class="subject-score">
+            <span class="score-value">90.0%</span>
+            <span class="score-caption">attendance</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" role="progressbar" aria-label="Attendance in Software Engineering" aria-valuenow="90.0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bar-green" style="width:90%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>10</strong></div>
+            <div><span>Attended</span><strong>9</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-safe">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <div><strong>2 classes</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-safe">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <div><strong>0 classes</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-risk" style="--i:4">
+          <div class="subject-head">
+            <span class="subject-code">MA201</span>
+            <span class="status-badge status-risk"><span class="status-dot" aria-hidden="true"></span>Below 75%</span>
+          </div>
+          <h3>Discrete Mathematics</h3>
+          <div class="subject-score">
+            <span class="score-value">58.3%</span>
+            <span class="score-caption">attendance</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" role="progressbar" aria-label="Attendance in Discrete Mathematics" aria-valuenow="58.3" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bar-red" style="width:58.333333333333336%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>12</strong></div>
+            <div><span>Attended</span><strong>7</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-safe">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <div><strong>0 classes</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-risk">
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+              <div><strong>8 classes</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-4">
+        <article class="subject-card state-empty" style="--i:5">
+          <div class="subject-head">
+            <span class="subject-code">EVS201</span>
+            <span class="status-badge status-empty"><span class="status-dot" aria-hidden="true"></span>No classes yet</span>
+          </div>
+          <h3>Environmental Science</h3>
+          <div class="subject-score">
+            <span class="score-value">—</span>
+            <span class="score-caption">no classes held</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress subject-progress" aria-hidden="true">
+              <div class="progress-bar " style="width:0%"></div>
+            </div>
+            <span class="threshold-mark" title="Minimum required: 75%" aria-hidden="true"></span>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>0%</span>
+            <span class="threshold-label"><i></i>75% minimum</span>
+            <span>100%</span>
+          </div>
+          <div class="subject-tally">
+            <div><span>Classes held</span><strong>0</strong></div>
+            <div><span>Attended</span><strong>0</strong></div>
+          </div>
+          <div class="subject-callouts">
+            <div class="callout callout-neutral">
+              
+              <div><strong>—</strong><span>Left to miss</span></div>
+            </div>
+            <div class="callout callout-neutral">
+              
+              <div><strong>—</strong><span>Needed to recover</span></div>
+            </div>
+          </div>
+          <p class="empty-note"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>No classes held yet. Your progress will show here after the first session.</span></p>
+        </article>
+      </div></div>
+      </section>
+
+      <!-- ============================= SHORTAGE REPORT VIEW ============================= -->
+      <section class="view-panel" id="view-report" data-view-panel="report" role="region" aria-label="Shortage report" hidden="">
+        <header class="page-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Reports</span>
+            <h1>Shortage report</h1>
+            <p class="page-sub">Anonymous attendance records below the 75% threshold for <span data-term-label="">Fall 2026</span>.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-brand" id="exportCsv"><i class="bi bi-download" aria-hidden="true"></i>Export CSV</button>
+          </div>
+        </header>
+
+        <!-- Filters -->
+        <div class="surface-card filter-bar">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-xl-4">
+              <label for="reportSubject" class="form-label">Subject</label>
+              <select id="reportSubject" class="form-select app-select">
+                <option value="all" selected="">All subjects</option>
+                <option value="CS301">CS301 · Data Structures</option>
+                <option value="CS302">CS302 · Operating Systems</option>
+                <option value="CS303">CS303 · Database Management</option>
+                <option value="MA201">MA201 · Discrete Mathematics</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-xl-3">
+              <label for="reportLevel" class="form-label">Shortage level</label>
+              <select id="reportLevel" class="form-select app-select">
+                <option value="all" selected="">All levels</option>
+                <option value="critical">Critical</option>
+                <option value="shortage">Shortage</option>
+                <option value="borderline">Borderline</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-xl-3">
+              <label for="reportSearch" class="form-label">Roll number</label>
+              <div class="search-wrap">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" id="reportSearch" class="form-control app-input" placeholder="e.g. 04" autocomplete="off">
+              </div>
+            </div>
+            <div class="col-12 col-xl-2">
+              <button type="button" class="btn btn-soft filter-reset" id="resetFilters"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report table -->
+        <div class="surface-card report-card">
+          <div class="report-head">
+            <div>
+              <h2>Students in shortage</h2>
+              <p id="reportCount" aria-live="polite">Showing 12 of 12 records</p>
+            </div>
+            <div class="level-summary" aria-label="All records by shortage level">
+              <span class="status-badge status-critical"><span class="status-dot" aria-hidden="true"></span>Critical <strong id="sumCritical">4</strong></span>
+              <span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage <strong id="sumShortage">5</strong></span>
+              <span class="status-badge status-borderline"><span class="status-dot" aria-hidden="true"></span>Borderline <strong id="sumBorderline">3</strong></span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table report-table align-middle mb-0">
+              <caption class="visually-hidden">Shortage report: anonymous roll number, subject, classes held, classes attended, attendance percentage, classes needed to recover, and shortage level.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col" class="text-center">Held</th>
+                  <th scope="col" class="text-center">Attended</th>
+                  <th scope="col">Attendance</th>
+                  <th scope="col" class="text-center">Classes needed</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="reportBody">
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">02</span>
+              <div><strong>Roll no. 02</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Database Management</strong><span>CS303<span class="mobile-counts">10 held · 5 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">10</td>
+          <td class="text-center num cell-attended">5</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-critical">50.0%</strong>
+              <div class="progress slim" role="img" aria-label="50.0% attendance">
+                <div class="progress-bar bar-critical" style="width:50%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">10</span></td>
+          <td class="cell-status"><span class="status-badge status-critical"><span class="status-dot" aria-hidden="true"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">04</span>
+              <div><strong>Roll no. 04</strong><span class="sub">Section B</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Discrete Mathematics</strong><span>MA201<span class="mobile-counts">14 held · 7 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">14</td>
+          <td class="text-center num cell-attended">7</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-critical">50.0%</strong>
+              <div class="progress slim" role="img" aria-label="50.0% attendance">
+                <div class="progress-bar bar-critical" style="width:50%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">14</span></td>
+          <td class="cell-status"><span class="status-badge status-critical"><span class="status-dot" aria-hidden="true"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">03</span>
+              <div><strong>Roll no. 03</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Operating Systems</strong><span>CS302<span class="mobile-counts">11 held · 6 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">11</td>
+          <td class="text-center num cell-attended">6</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-critical">54.5%</strong>
+              <div class="progress slim" role="img" aria-label="54.5% attendance">
+                <div class="progress-bar bar-critical" style="width:54.54545454545454%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">9</span></td>
+          <td class="cell-status"><span class="status-badge status-critical"><span class="status-dot" aria-hidden="true"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">08</span>
+              <div><strong>Roll no. 08</strong><span class="sub">Section B</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Discrete Mathematics</strong><span>MA201<span class="mobile-counts">14 held · 8 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">14</td>
+          <td class="text-center num cell-attended">8</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-critical">57.1%</strong>
+              <div class="progress slim" role="img" aria-label="57.1% attendance">
+                <div class="progress-bar bar-critical" style="width:57.14285714285714%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">10</span></td>
+          <td class="cell-status"><span class="status-badge status-critical"><span class="status-dot" aria-hidden="true"></span>Critical</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">06</span>
+              <div><strong>Roll no. 06</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Database Management</strong><span>CS303<span class="mobile-counts">10 held · 6 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">10</td>
+          <td class="text-center num cell-attended">6</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-shortage">60.0%</strong>
+              <div class="progress slim" role="img" aria-label="60.0% attendance">
+                <div class="progress-bar bar-shortage" style="width:60%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">6</span></td>
+          <td class="cell-status"><span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">05</span>
+              <div><strong>Roll no. 05</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Data Structures</strong><span>CS301<span class="mobile-counts">13 held · 8 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">13</td>
+          <td class="text-center num cell-attended">8</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-shortage">61.5%</strong>
+              <div class="progress slim" role="img" aria-label="61.5% attendance">
+                <div class="progress-bar bar-shortage" style="width:61.53846153846154%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">7</span></td>
+          <td class="cell-status"><span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">09</span>
+              <div><strong>Roll no. 09</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Operating Systems</strong><span>CS302<span class="mobile-counts">11 held · 7 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">11</td>
+          <td class="text-center num cell-attended">7</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-shortage">63.6%</strong>
+              <div class="progress slim" role="img" aria-label="63.6% attendance">
+                <div class="progress-bar bar-shortage" style="width:63.63636363636363%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">5</span></td>
+          <td class="cell-status"><span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">07</span>
+              <div><strong>Roll no. 07</strong><span class="sub">Section B</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Discrete Mathematics</strong><span>MA201<span class="mobile-counts">14 held · 9 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">14</td>
+          <td class="text-center num cell-attended">9</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-shortage">64.3%</strong>
+              <div class="progress slim" role="img" aria-label="64.3% attendance">
+                <div class="progress-bar bar-shortage" style="width:64.28571428571429%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">6</span></td>
+          <td class="cell-status"><span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">12</span>
+              <div><strong>Roll no. 12</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Data Structures</strong><span>CS301<span class="mobile-counts">13 held · 9 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">13</td>
+          <td class="text-center num cell-attended">9</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-shortage">69.2%</strong>
+              <div class="progress slim" role="img" aria-label="69.2% attendance">
+                <div class="progress-bar bar-shortage" style="width:69.23076923076923%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">3</span></td>
+          <td class="cell-status"><span class="status-badge status-shortage"><span class="status-dot" aria-hidden="true"></span>Shortage</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">01</span>
+              <div><strong>Roll no. 01</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Database Management</strong><span>CS303<span class="mobile-counts">10 held · 7 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">10</td>
+          <td class="text-center num cell-attended">7</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-borderline">70.0%</strong>
+              <div class="progress slim" role="img" aria-label="70.0% attendance">
+                <div class="progress-bar bar-borderline" style="width:70%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">2</span></td>
+          <td class="cell-status"><span class="status-badge status-borderline"><span class="status-dot" aria-hidden="true"></span>Borderline</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">11</span>
+              <div><strong>Roll no. 11</strong><span class="sub">Section B</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Discrete Mathematics</strong><span>MA201<span class="mobile-counts">14 held · 10 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">14</td>
+          <td class="text-center num cell-attended">10</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-borderline">71.4%</strong>
+              <div class="progress slim" role="img" aria-label="71.4% attendance">
+                <div class="progress-bar bar-borderline" style="width:71.42857142857143%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">2</span></td>
+          <td class="cell-status"><span class="status-badge status-borderline"><span class="status-dot" aria-hidden="true"></span>Borderline</span></td>
+        </tr>
+        <tr>
+          <td class="cell-student">
+            <div class="student-ref">
+              <span class="roll-avatar" aria-hidden="true">10</span>
+              <div><strong>Roll no. 10</strong><span class="sub">Section A</span></div>
+            </div>
+          </td>
+          <td class="cell-subject">
+            <div class="subject-cell"><strong>Operating Systems</strong><span>CS302<span class="mobile-counts">11 held · 8 attended</span></span></div>
+          </td>
+          <td class="text-center num cell-held">11</td>
+          <td class="text-center num cell-attended">8</td>
+          <td class="cell-attendance">
+            <div class="attendance-cell">
+              <strong class="tone-text-borderline">72.7%</strong>
+              <div class="progress slim" role="img" aria-label="72.7% attendance">
+                <div class="progress-bar bar-borderline" style="width:72.72727272727273%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center cell-needed"><span class="mobile-label">Classes needed</span><span class="classes-needed">1</span></td>
+          <td class="cell-status"><span class="status-badge status-borderline"><span class="status-dot" aria-hidden="true"></span>Borderline</span></td>
+        </tr></tbody>
+            </table>
+          </div>
+          <div class="report-foot">
+            <p><i class="bi bi-info-circle" aria-hidden="true"></i><span>Classes needed is the number of upcoming classes a student must attend to reach 75%. Records use anonymous roll numbers only.</span></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container-xxl app-footer-inner">
+      <p><i class="bi bi-check2-circle" aria-hidden="true"></i>Smart Attendance Tracker <span class="footer-sep">·</span> Interface concept</p>
+      <p class="footer-muted">Anonymous records only. No student names or personal details.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast app-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body">
+        <span class="toast-icon toast-success" id="toastIcon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+        <span id="toastMessage"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./index_files/bootstrap.bundle.min.js.download"></script>
+  <script src="./index_files/app.js.download"></script>
+
+
+</body></html>
